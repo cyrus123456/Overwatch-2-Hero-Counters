@@ -368,4 +368,14 @@ export const synergyRelations: SynergyRelation[] = [
   { source: 'zarya', target: 'doctrine', strength: 2 },   // 粒子屏障保护高机动支援
   { source: 'venture', target: 'doctrine', strength: 2 }, // 钻地伏击+削减最大生命值集火秒杀
   { source: 'baptiste', target: 'doctrine', strength: 2 },// 双治疗续航，不死力场互补
+
+  // 哈德逊 Hudson - 四连发手枪中近距离爆发+伞格挡击退+摆荡抢占高台+熄灯致盲
+  { source: 'kiriko', target: 'hudson', strength: 3 },    // 铃铛净化保护摆荡切入
+  { source: 'ana', target: 'hudson', strength: 3 },       // 纳米激素放大四连发爆发
+  { source: 'mercy', target: 'hudson', strength: 2 },     // 增伤放大中距离点射
+  { source: 'zarya', target: 'hudson', strength: 2 },     // 粒子屏障保护摆荡落点
+  { source: 'dva', target: 'hudson', strength: 2 },       // 矩阵掩护侧翼输出
+  { source: 'lucio', target: 'hudson', strength: 2 },     // 加速追击配合冲撞减速
+  { source: 'winston', target: 'hudson', strength: 2 },   // 双高机动切入，熄灯致盲后排
+  { source: 'baptiste', target: 'hudson', strength: 2 },  // 维生力场保护突进后生存
 ];

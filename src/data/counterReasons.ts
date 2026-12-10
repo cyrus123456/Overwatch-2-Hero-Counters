@@ -228,6 +228,11 @@ export const heroCounterAbilities: Record<HeroId, CounterAbilityData> = {
     abilityZh: '牙罗双枪速射并用交叉枪决X形齐射近距离爆发，机动闪避疾冲获得过量生命，纵情狂飙发射摩托切入后排',
     abilityEn: 'Twin spirit pistols rapid fire with Crossfire X-spread close-range burst, Evade dash overhealth and Joyride launched motorcycle backline dive'
   },
+  // 哈德逊
+  hudson: {
+    abilityZh: '四连发手枪中近距离爆发并用全天候伞击退格挡，粗暴冲撞减速，高线摆荡抢占高台，熄灯致盲敌人并提升自身攻速移速',
+    abilityEn: 'Four-shot handgun mid-close burst with Weatherproof umbrella knockback and damage block, Roughhouse dash slow, High Line grapple high ground, Lights Out blinds enemies and boosts attack/move speed'
+  },
   // 支援
   // 安娜
   ana: {
@@ -499,6 +504,11 @@ export const heroWeaknesses: Record<HeroId, WeaknessData> = {
   shion: {
     weaknessZh: '左键伤害偏软且远程无力同时闪避临时生命值光速消失、摩托车可被睡针或冲锋等硬控打断、250血无甲无自保技能易被集火秒杀',
     weaknessEn: 'Left-click damage is weak and no ranged threat while Evade temp HP decays instantly, motorcycle can be interrupted by Sleep Dart or Charge etc, 250HP no armor no self-peel making her easy to focus down'
+  },
+  // 哈德逊
+  hudson: {
+    weaknessZh: '中距离手短惧怕长枪狙击，伞格挡持续时间有限且怕侧后集火，摆荡落点可预判，熄灯需命中才生效',
+    weaknessEn: 'Mid-range handgun weak to snipers, umbrella block limited in duration and vulnerable to flank focus, High Line arc predictable, Lights Out requires hitting the target'
   },
   // 支援
   // 安娜

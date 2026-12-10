@@ -6,7 +6,7 @@ export type HeroId =
   | 'reinhardt' | 'roadhog' | 'sigma' | 'winston' | 'wrecking_ball' | 'zarya' | 'domina' | 'dmon'
   | 'ashe' | 'bastion' | 'cassidy' | 'echo' | 'freja' | 'genji' | 'hanzo' | 'junkrat' 
   | 'mei' | 'pharah' | 'reaper' | 'sojourn' | 'soldier76' | 'sombra' | 'symmetra' 
-  | 'torbjorn' | 'tracer' | 'venture' | 'widowmaker' | 'vendetta' | 'anran' | 'emrey' | 'sierra' | 'shion'
+  | 'torbjorn' | 'tracer' | 'venture' | 'widowmaker' | 'vendetta' | 'anran' | 'emrey' | 'sierra' | 'shion' | 'hudson'
   | 'ana' | 'baptiste' | 'brigitte' | 'illari' | 'juno' | 'kiriko' | 'lifeweaver' 
   | 'lucio' | 'mercy' | 'moira' | 'zenyatta' | 'wuyang' | 'mizuki' | 'feitianmao' | 'doctrine';
 
@@ -80,6 +80,7 @@ const heroImages: Record<HeroId, string> = {
    vendetta: `https://d15f34w2p8l1cc.cloudfront.net/overwatch/62f32041c5bdcb11bdaff6581fee2a9a372d8f61e117b36a1dc8ff6d0c8a1ead.png`,
     anran: `https://d15f34w2p8l1cc.cloudfront.net/overwatch/2cdf460c6080a031258e513713d1d635a8e68799cb5d7e27774be8963e95f6a3.png`,
     emrey: `https://d15f34w2p8l1cc.cloudfront.net/overwatch/c51e2f698138861c0e3b6cfab3c3ca9d67fd709be175e7c397aa6f2649712a30.png`,
+    hudson: `https://d15f34w2p8l1cc.cloudfront.net/overwatch/d264b22e6ddd205ff85afb6711ad1c1eeaeb812a9f2b0b9a0a54d3df0db9c10e.png`,
     
     // 支援
   ana: `https://d15f34w2p8l1cc.cloudfront.net/overwatch/3429c394716364bbef802180e9763d04812757c205e1b4568bc321772096ed86.png`,
@@ -146,6 +147,7 @@ export const heroes: Hero[] = [
   { id: 'emrey', name: '埃姆雷', nameEn: 'Emrey', pinyin: 'ai mu lei', role: 'damage', color: '#ef4444', image: heroImages.emrey },
   { id: 'sierra', name: '希拉', nameEn: 'Sierra', pinyin: 'xi la', role: 'damage', color: '#ef4444', image: heroImages.sierra },
   { id: 'shion', name: '死怨', nameEn: 'Shion', pinyin: 'si yuan', role: 'damage', color: '#ef4444', image: heroImages.shion },
+  { id: 'hudson', name: '哈德逊', nameEn: 'Hudson', nickname: '私家侦探', pinyin: 'ha de xun', role: 'damage', color: '#ef4444', image: heroImages.hudson },
 
   // 支援英雄
   { id: 'sombra', name: '黑影', nameEn: 'Sombra', pinyin: 'hei ying', role: 'support', color: '#22c55e', image: heroImages.sombra },
@@ -1134,6 +1136,40 @@ export const counterRelations: CounterRelation[] = [
   { source: 'doctrine', target: 'zarya', strength: 2, type: 'numeric' }, // 血律克制查莉娅：削减最大生命值压制护盾血量
   { source: 'doctrine', target: 'wrecking_ball', strength: 2, type: 'numeric' }, // 血律克制破坏球：削减最大生命值
   { source: 'doctrine', target: 'winston', strength: 1, type: 'numeric' }, // 血律克制温斯顿：削减最大生命值削弱跳脸血量优势
+
+  // ========== 哈德逊（Hudson）篇 ==========
+  // 哈德逊定位：四连发手枪中近距离爆发 + 全天候伞格挡击退 + 粗暴冲撞减速 + 高线摆荡抢占高台 + 熄灯致盲并强化自身
+  // 弱点：中距离手短、伞格挡有时限、摆荡落点可预判、大招需命中生效
+  // 哈德逊被克制
+  { source: 'widowmaker', target: 'hudson', strength: 3, type: 'range' }, // 黑百合克制哈德逊：远程狙击压制手枪射程
+  { source: 'hanzo', target: 'hudson', strength: 3, type: 'range' }, // 半藏克制哈德逊：远程爆头压制
+  { source: 'ashe', target: 'hudson', strength: 3, type: 'range' }, // 艾什克制哈德逊：远程狙击+燃烧弹封走位
+  { source: 'sojourn', target: 'hudson', strength: 2, type: 'range' }, // 索杰恩克制哈德逊：轨道炮远程消耗
+  { source: 'pharah', target: 'hudson', strength: 3, type: 'range' }, // 法老之鹰克制哈德逊：空中输出，手枪难以触及
+  { source: 'echo', target: 'hudson', strength: 2, type: 'range' }, // 回声克制哈德逊：飞行机动输出
+  { source: 'sombra', target: 'hudson', strength: 3, type: 'skill' }, // 黑影克制哈德逊：黑客禁用伞、冲撞与摆荡
+  { source: 'dva', target: 'hudson', strength: 3, type: 'skill' }, // D.Va克制哈德逊：防御矩阵吞掉四连发并突进贴身
+  { source: 'winston', target: 'hudson', strength: 2, type: 'skill' }, // 温斯顿克制哈德逊：跳脸电击，伞格挡难以覆盖背后
+  { source: 'doomfist', target: 'hudson', strength: 2, type: 'skill' }, // 末日铁拳克制哈德逊：连续突进与控制打断
+  { source: 'mei', target: 'hudson', strength: 3, type: 'skill' }, // 美克制哈德逊：冰冻限制摆荡与走位
+  { source: 'ana', target: 'hudson', strength: 3, type: 'skill' }, // 安娜克制哈德逊：睡眠针打断+禁疗
+  { source: 'bastion', target: 'hudson', strength: 2, type: 'numeric' }, // 堡垒克制哈德逊：持续高DPS压过伞格挡时限
+  { source: 'junker_queen', target: 'hudson', strength: 2, type: 'skill' }, // 渣客女王克制哈德逊：抗治疗+近战压制
+  { source: 'reaper', target: 'hudson', strength: 2, type: 'numeric' }, // 死神克制哈德逊：近距离爆发压过中距离手枪
+  { source: 'shion', target: 'hudson', strength: 2, type: 'skill' }, // 死怨克制哈德逊：全方向冲刺贴身爆发
+  { source: 'vendetta', target: 'hudson', strength: 2, type: 'skill' }, // 斩仇克制哈德逊：突进切入近战压制
+
+  // 哈德逊克制他人（伞击退+冲撞减速克制近战突进，中距离爆发压制短手，熄灯致盲后排）
+  { source: 'hudson', target: 'tracer', strength: 3, type: 'skill' }, // 哈德逊克制猎空：伞击退+四连发爆发秒杀脆皮
+  { source: 'hudson', target: 'genji', strength: 2, type: 'skill' }, // 哈德逊克制源氏：伞格挡飞镖并用冲撞减速限制机动
+  { source: 'hudson', target: 'venture', strength: 2, type: 'skill' }, // 哈德逊克制探奇：冲撞减速+中距离风筝
+  { source: 'hudson', target: 'symmetra', strength: 2, type: 'range' }, // 哈德逊克制秩序之光：中距离手枪压制短光束
+  { source: 'hudson', target: 'brigitte', strength: 2, type: 'range' }, // 哈德逊克制布丽吉塔：远程消耗近战支援
+  { source: 'hudson', target: 'lucio', strength: 2, type: 'numeric' }, // 哈德逊克制卢西奥：四连发爆发压过低血量
+  { source: 'hudson', target: 'mercy', strength: 2, type: 'skill' }, // 哈德逊克制天使：熄灯致盲+爆发追击
+  { source: 'hudson', target: 'zenyatta', strength: 2, type: 'numeric' }, // 哈德逊克制禅雅塔：摆荡绕后爆发秒杀
+  { source: 'hudson', target: 'torbjorn', strength: 2, type: 'skill' }, // 哈德逊克制托比昂：摆荡占高台清理炮塔
+  { source: 'hudson', target: 'reinhardt', strength: 2, type: 'range' }, // 哈德逊克制莱因哈特：高台消耗+熄灯致盲开团
 
 ];
 

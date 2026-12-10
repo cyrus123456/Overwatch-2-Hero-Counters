@@ -1265,6 +1265,48 @@ export const synergyReasons: Record<string, SynergyReasonData> = {
     reasonEn: 'A double-heal sustain combo: Baptiste\'s field and Doctrine\'s overheal protect dive comps'
   },
 
+  // 哈德逊的最佳拍档
+  // 雾子 → 哈德逊
+  'kiriko-hudson': {
+    reasonZh: '雾子的铃铛净化保护哈德逊摆荡切入后的生存，瞬移可跟随集火',
+    reasonEn: 'Kiriko\'s Suzu protects Hudson after his High Line dive while Swift Step follows up on focus fire'
+  },
+  // 安娜 → 哈德逊
+  'ana-hudson': {
+    reasonZh: '纳米激素强化哈德逊的四连发爆发，中近距离可瞬间秒杀脆皮',
+    reasonEn: 'Nano Boost amplifies Hudson\'s four-shot burst to instantly delete squishies at mid-close range'
+  },
+  // 天使 → 哈德逊
+  'mercy-hudson': {
+    reasonZh: '天使增伤放大哈德逊中距离点射，蓝线配合熄灯压制后排',
+    reasonEn: 'Mercy\'s damage boost amplifies Hudson\'s mid-range burst, pairing with Lights Out to suppress the backline'
+  },
+  // 查莉娅 → 哈德逊
+  'zarya-hudson': {
+    reasonZh: '查莉娅的粒子屏障保护哈德逊摆荡落点，掩护其站桩输出',
+    reasonEn: 'Zarya\'s bubble covers Hudson\'s High Line landing, enabling him to hold angles and shoot freely'
+  },
+  // D.Va → 哈德逊
+  'dva-hudson': {
+    reasonZh: 'D.Va矩阵掩护哈德逊侧翼输出，双机动组合快速转移高台',
+    reasonEn: 'D.Va\'s matrix covers Hudson\'s flank pressure while both reposition between high grounds'
+  },
+  // 卢西奥 → 哈德逊
+  'lucio-hudson': {
+    reasonZh: '卢西奥加速帮助哈德逊追击，冲撞减速+加速形成追击链',
+    reasonEn: 'Lúcio\'s speed boost helps Hudson chase; Roughhouse slow plus speed forms a pursuit chain'
+  },
+  // 温斯顿 → 哈德逊
+  'winston-hudson': {
+    reasonZh: '温斯顿跳脸开团吸引火力，哈德逊摆荡跟进，熄灯致盲后排',
+    reasonEn: 'Winston dives to draw aggro while Hudson swings in and blinds the backline with Lights Out'
+  },
+  // 巴蒂斯特 → 哈德逊
+  'baptiste-hudson': {
+    reasonZh: '巴蒂斯特维生力场保护哈德逊激进站位，双枪线形成交叉火力',
+    reasonEn: 'Baptiste\'s Immortality Field enables Hudson\'s aggressive angles, creating crossfire'
+  },
+
 };
 
 /**

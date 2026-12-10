@@ -407,6 +407,17 @@ export const heroSkills: Record<HeroId, HeroSkillData> = {
       { name: '纵情狂飙', desc: '让摩托引擎狂飙。再次激活可跳车并向前发射摩托' },
     ],
   },
+  hudson: {
+    source: 'https://overwatch.blizzard.com/en-us/heroes/hudson/',
+    skills: [
+      { name: '盯梢', desc: '正在占领或争夺目标的敌人会被你发现' },
+      { name: '审讯者', desc: '同时发射四发子弹的手枪' },
+      { name: '全天候', desc: '撑开坚不可摧的伞，击退敌人并格挡来袭伤害' },
+      { name: '粗暴冲撞', desc: '向前冲刺并攻击敌人，降低其移动速度' },
+      { name: '高线摆荡', desc: '发射抓钩附着在地形上，向前摆荡' },
+      { name: '熄灯', desc: '发射爆炸物使敌人陷入黑暗、限制其视野，同时提高哈德逊的攻击和移动速度' },
+    ],
+  },
 
   // 支援
   ana: {
