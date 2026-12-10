@@ -191,7 +191,11 @@ function AppContent() {
   
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [selectedHeroes, setSelectedHeroes] = useState<HeroId[]>([]);
-  const [selectedMap, setSelectedMap] = useState<MapId | null>(null);
+  // 页面加载时随机选中一张地图，便于直接展示地图推荐
+  const [selectedMap, setSelectedMap] = useState<MapId | null>(() => {
+    if (maps.length === 0) return null;
+    return maps[Math.floor(Math.random() * maps.length)].id;
+  });
   const [mapSearch, setMapSearch] = useState('');
   const debouncedMapSearch = useDebounce(mapSearch, 300);
   const [activeMapType, setActiveMapType] = useState<ActiveMapType>('all');
