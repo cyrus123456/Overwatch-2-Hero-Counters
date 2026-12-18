@@ -10,15 +10,13 @@ permissions:
   pages: write
   id-token: write
 
+# 不要取消正在进行的部署：中途取消会导致 artifact 上传不完整
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,14 +34,26 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify build output
+        run: test -f dist/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # 固定上传名为 github-pages 的 artifact，供 deploy-pages 使用
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "./dist" # Vite 用 dist，CRA 改成 ./build
+          retention-days: 1
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
